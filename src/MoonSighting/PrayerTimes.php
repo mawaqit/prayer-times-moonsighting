@@ -36,7 +36,7 @@ class PrayerTimes
         $diff = $dateDyyZero->diff($this->date)->format('%r%a');
 
         $this->dyy = 365 + $diff;
-        if ($diff > 0) {
+        if ($diff >= 0) {
             $this->dyy = $diff;
         }
 

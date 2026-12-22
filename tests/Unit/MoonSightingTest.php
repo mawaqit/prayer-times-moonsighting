@@ -74,4 +74,15 @@ class MoonSightingTest extends TestCase
 
 
 
+
+    public function testDYYOnSolsticeReturnsZero()
+    {
+        $northSolstice = \DateTime::createFromFormat('m-d-Y', '12-21-2020');
+        $ptNorth = new Fajr($northSolstice, 25.2119894);
+        $this->assertEquals(0, $ptNorth->getDyy());
+
+        $southSolstice = \DateTime::createFromFormat('m-d-Y', '06-21-2020');
+        $ptSouth = new Fajr($southSolstice, -29.8586804);
+        $this->assertEquals(0, $ptSouth->getDyy());
+    }
 }
